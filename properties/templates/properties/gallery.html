@@ -1,0 +1,181 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Property Gallery | Prime Lands Kenya{% endblock %}
+
+{% block content %}
+
+<!-- GALLERY HERO -->
+<section class="gallery-hero">
+    <div class="gallery-container">
+        <div class="gallery-hero-content">
+            <span class="gallery-eyebrow">THE EVERGREEN LANDS KENYA COLLECTION</span>
+
+            <h1>Discover land.<br><span>See the possibilities.</span></h1>
+
+            <p>
+                Explore property photographs and discover
+                opportunities across different locations in Kenya.
+            </p>
+
+            <a href="{% url 'listings' %}" class="gallery-hero-btn">
+                Explore Properties <span>→</span>
+            </a>
+        </div>
+
+        <div class="gallery-hero-side">
+            <span>01 — PROPERTY COLLECTION</span>
+            <p>Every opportunity begins with a closer look.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- GALLERY INTRODUCTION -->
+<section class="gallery-intro">
+    <div class="gallery-container gallery-intro-grid">
+
+        <div>
+            <span class="gallery-section-label">EXPLORE OUR COLLECTION</span>
+            <h2>Spaces, locations<br>and opportunities.</h2>
+        </div>
+
+        <div>
+            <p>
+                Take a closer look at properties featured on
+                Evergreen Lands Kenya. Browse photographs, explore
+                different locations and discover land that
+                matches your interests.
+            </p>
+
+            <a href="{% url 'listings' %}" class="gallery-text-link">
+                Browse all available properties ↗
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROPERTY PHOTOGRAPHY -->
+<section class="gallery-main">
+    <div class="gallery-container">
+
+        <div class="gallery-heading">
+            <div>
+                <span class="gallery-section-label">PROPERTY PHOTOGRAPHY</span>
+                <h2>Explore the collection</h2>
+            </div>
+
+            <a href="{% url 'listings' %}" class="gallery-text-link">
+                View all listings ↗
+            </a>
+        </div>
+
+
+        <div class="gallery-masonry">
+
+            {% for property in properties %}
+
+                <article class="gallery-item">
+
+                    <a
+                        href="{% url 'property_detail' property.pk %}"
+                        class="gallery-image-link"
+                    >
+
+                        <img
+                            src="{{ property.image.url }}"
+                            alt="{{ property.title }} - {{ property.location }}"
+                            loading="lazy"
+                        >
+
+                        <span class="gallery-image-overlay"></span>
+
+                        <span class="gallery-image-action">
+                            View Property ↗
+                        </span>
+
+                    </a>
+
+                    <div class="gallery-item-info">
+
+                        <div>
+                            <span class="gallery-property-type">
+                                {{ property.get_land_type_display }}
+                            </span>
+
+                            <h3>{{ property.title }}</h3>
+
+                            <p>
+                                {{ property.location }},
+                                {{ property.town }},
+                                {{ property.county }}
+                            </p>
+                        </div>
+
+                        <a
+                            href="{% url 'property_detail' property.pk %}"
+                            class="gallery-arrow"
+                            aria-label="View {{ property.title }}"
+                        >
+                            ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="gallery-empty">
+
+                    <div class="gallery-empty-symbol">◇</div>
+
+                    <span class="gallery-section-label">
+                        COLLECTION IN PROGRESS
+                    </span>
+
+                    <h3>Something worth discovering is coming.</h3>
+
+                    <p>
+                        Property photographs will appear here
+                        as listings with images are added.
+                    </p>
+
+                    <a href="{% url 'listings' %}" class="gallery-hero-btn">
+                        Explore Available Land →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- GALLERY CTA -->
+<section class="gallery-cta">
+    <div class="gallery-container">
+
+        <span class="gallery-eyebrow">YOUR NEXT OPPORTUNITY</span>
+
+        <h2>A picture is just the beginning.<br>
+            Discover the details.</h2>
+
+        <p>
+            Explore available listings, compare property information
+            and find opportunities that interest you.
+        </p>
+
+        <a href="{% url 'listings' %}" class="gallery-hero-btn">
+            Browse Properties <span>→</span>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

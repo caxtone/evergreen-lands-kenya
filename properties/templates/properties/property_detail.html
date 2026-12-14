@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ property.title }} | Prime Lands Kenya{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <a href="{% url 'listings' %}" class="back-link">
+            &larr; Back to available properties
+        </a>
+
+        <div class="property-detail">
+
+            <div class="property-detail-image">
+                {% if property.image %}
+                    <img src="{{ property.image.url }}"
+                         alt="{{ property.title }}">
+                {% else %}
+                    <div class="property-placeholder">
+                        Property image coming soon
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="property-detail-info">
+
+                <span class="property-label">
+                    {{ property.get_status_display }}
+                </span>
+
+                <h1>{{ property.title }}</h1>
+
+                <p class="detail-location">
+                    {{ property.location }},
+                    {{ property.town }},
+                    {{ property.county }}
+                </p>
+
+                <h2 class="property-price">
+                    KSh {{ property.price|floatformat:0 }}
+                </h2>
+
+                <hr>
+
+                <h3>Property Specifications</h3>
+
+                <div class="property-specifications">
+                    <p>
+                        <strong>Reference Number:</strong>
+                        {{ property.reference_number }}
+                    </p>
+
+                    <p>
+                        <strong>Plot Size:</strong>
+                        {{ property.plot_size }}
+                    </p>
+
+                    <p>
+                        <strong>Land Type:</strong>
+                        {{ property.get_land_type_display }}
+                    </p>
+
+                    <p>
+                        <strong>County:</strong>
+                        {{ property.county }}
+                    </p>
+
+                    <p>
+                        <strong>Town:</strong>
+                        {{ property.town }}
+                    </p>
+
+                    <p>
+                        <strong>Document Status:</strong>
+                        {{ property.get_document_status_display }}
+                    </p>
+                </div>
+
+                <hr>
+
+                <h3>Property Description</h3>
+
+                <p class="property-description">
+                    {{ property.description|linebreaks }}
+                </p>
+
+                <a href="{% url 'contact' %}" class="btn">
+                    Enquire About This Property
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,247 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Prime Lands Kenya{% endblock %}
+
+{% block content %}
+
+<!-- CONTACT HERO -->
+<section class="contact-hero">
+    <div class="contact-container contact-hero-content">
+
+        <div class="contact-hero-text">
+            <span class="contact-eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+
+            <h1>Let's start a conversation.</h1>
+
+            <p>
+                Whether you are searching for the right piece of land,
+                interested in a property viewing or simply need more
+                information, we are here to help.
+            </p>
+
+            <a href="#contact-enquiry" class="contact-primary-btn">
+                Send an Enquiry <span>→</span>
+            </a>
+        </div>
+
+        <div class="contact-hero-card">
+            <span class="contact-card-number">01</span>
+            <div class="contact-card-line"></div>
+            <h2>Your next opportunity could start here.</h2>
+            <p>
+                Tell us what you are looking for and share your
+                questions with our team.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT INTRODUCTION -->
+<section class="contact-intro-section">
+    <div class="contact-container contact-intro-grid">
+
+        <div>
+            <span class="contact-section-label">GET IN TOUCH</span>
+            <h2>Good decisions begin with the right information.</h2>
+        </div>
+
+        <div class="contact-intro-copy">
+            <p>
+                Buying land is an important decision. We welcome your
+                questions and enquiries so you can explore available
+                properties with greater clarity.
+            </p>
+            <p>
+                Choose the type of enquiry that best describes what
+                you need, then send us a message using the form below.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ENQUIRY CONTENT -->
+<section class="contact-main-section" id="contact-enquiry">
+    <div class="contact-container contact-main-grid">
+
+        <!-- ENQUIRY CATEGORIES -->
+        <div class="contact-details">
+
+            <span class="contact-section-label">HOW CAN WE HELP?</span>
+            <h2>We're ready to listen.</h2>
+
+            <p class="contact-details-intro">
+                Select the area that best describes your enquiry.
+                You can include additional details in your message.
+            </p>
+
+            <div class="contact-topic">
+                <span class="contact-topic-number">01</span>
+                <div>
+                    <h3>Property Enquiries</h3>
+                    <p>
+                        Ask about available properties, prices,
+                        locations, plot sizes and land types.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-topic">
+                <span class="contact-topic-number">02</span>
+                <div>
+                    <h3>Property Viewings</h3>
+                    <p>
+                        Let us know which property interests you
+                        and enquire about arranging a viewing.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-topic">
+                <span class="contact-topic-number">03</span>
+                <div>
+                    <h3>Pricing and Information</h3>
+                    <p>
+                        Request further information about property
+                        prices and listing details.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-topic">
+                <span class="contact-topic-number">04</span>
+                <div>
+                    <h3>General Questions</h3>
+                    <p>
+                        Share your feedback, suggestions or any
+                        other questions about our platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="contact-note">
+                <span>OUR APPROACH</span>
+                <p>
+                    Clear communication. Relevant information.
+                    A better property-search experience.
+                </p>
+            </div>
+
+        </div>
+
+
+        <!-- ENQUIRY FORM -->
+        <div class="contact-form-card">
+
+            <div class="contact-form-heading">
+                <span class="contact-section-label">SEND US A MESSAGE</span>
+                <h2>Send an enquiry.</h2>
+                <p>
+                    Complete the details below and tell us how we
+                    can assist you.
+                </p>
+            </div>
+
+            <form method="POST" class="contact-form">
+                {% csrf_token %}
+
+                <div class="contact-form-row">
+                    <div class="contact-field">
+                        <label for="name">Full Name <span>*</span></label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="contact-form-row">
+                    <div class="contact-field">
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Your phone number"
+                        >
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="subject">Enquiry Type <span>*</span></label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Choose an enquiry</option>
+                            <option value="Property Enquiry">Property Enquiry</option>
+                            <option value="Property Viewing">Property Viewing</option>
+                            <option value="Pricing Information">Pricing Information</option>
+                            <option value="General Question">General Question</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="contact-field">
+                    <label for="message">Your Message <span>*</span></label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        placeholder="Tell us what you are looking for or how we can help..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Your Enquiry <span>→</span>
+                </button>
+
+                <p class="contact-form-footnote">
+                    Fields marked with * are required.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="contact-final-cta">
+    <div class="contact-container contact-final-content">
+
+        <div>
+            <span class="contact-eyebrow">YOUR NEXT STEP</span>
+            <h2>Still exploring your options?</h2>
+            <p>
+                Discover available properties and find a location
+                that matches your plans.
+            </p>
+        </div>
+
+        <a href="{% url 'listings' %}" class="contact-light-btn">
+            Explore Properties <span>→</span>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

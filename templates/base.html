@@ -1,0 +1,100 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Evergreen Lands Kenya | Find Your Perfect Land{% endblock %}</title>
+
+    <meta name="description" content="Discover land and plots for sale across Kenya. Find residential, commercial, agricultural and investment properties.">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container navbar">
+
+        <a href="{% url 'home' %}" class="logo">
+            EVERGREEN <span>LANDS</span>
+            <small>KENYA</small>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primaryNavigation"
+                type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="primaryNavigation">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'listings' %}">Properties</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'gallery' %}">Gallery</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <a href="{% url 'listings' %}" class="nav-button">
+            Find Land
+        </a>
+
+    </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+
+        <div>
+            <h2>EVERGREEN <span>LANDS</span> KENYA</h2>
+            <p>Find your land. Build your future.</p>
+            <p>Discover opportunities in land ownership across Kenya.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'listings' %}">Available Properties</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+        </div>
+
+        <div>
+            <h3>Property Types</h3>
+            <a href="{% url 'listings' %}?type=residential">Residential Land</a>
+            <a href="{% url 'listings' %}?type=commercial">Commercial Land</a>
+            <a href="{% url 'listings' %}?type=agricultural">Agricultural Land</a>
+            <a href="{% url 'listings' %}?type=investment">Investment Land</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>Kenya</p>
+            <p>Contact us for property inquiries.</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Evergreen Lands Kenya. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="{% static 'js/menu.js' %}"></script>
+
+</body>
+</html>

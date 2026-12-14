@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Explore Locations | Prime Lands Kenya{% endblock %}
+
+{% block content %}
+
+<section class="locations-hero">
+    <div class="container">
+        <span class="locations-eyebrow">LAND OPPORTUNITIES ACROSS KENYA</span>
+
+        <h1>Find the Right Location.<br>
+            <span>Build Your Future.</span>
+        </h1>
+
+        <p>
+            Explore available land and property opportunities
+            in different counties across Kenya.
+        </p>
+
+        <form action="{% url 'listings' %}" method="GET"
+              class="location-search">
+            <span class="search-symbol">&#9906;</span>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Search county, town or location..."
+                   required>
+
+            <button type="submit">Find Land</button>
+        </form>
+
+        <div class="locations-trust">
+            <span>Explore locations</span>
+            <span>Discover opportunities</span>
+            <span>Make informed decisions</span>
+        </div>
+    </div>
+</section>
+
+
+<section class="locations-content">
+    <div class="container">
+
+        <div class="locations-heading">
+            <div>
+                <span class="section-kicker">EXPLORE KENYA</span>
+                <h2>Browse Land by County</h2>
+                <p>
+                    Select a county to discover properties
+                    currently listed in that area.
+                </p>
+            </div>
+
+            <span class="county-count">
+                {{ counties|length }} location{{ counties|length|pluralize }}
+            </span>
+        </div>
+
+
+        <div class="county-grid">
+
+            {% for county in counties %}
+                <article class="county-card">
+
+                    <div class="county-card-top">
+                        <span class="county-number">
+                            {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+                        </span>
+                        <span class="county-arrow">&#8599;</span>
+                    </div>
+
+                    <div class="county-card-body">
+                        <span class="county-label">COUNTY</span>
+
+                        <h3>{{ county }}</h3>
+
+                        <p>
+                            Explore land opportunities in {{ county }}.
+                        </p>
+
+                        <a href="{% url 'listings' %}?location={{ county|urlencode }}">
+                            Explore Properties
+                            <span>&#8594;</span>
+                        </a>
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="locations-empty">
+                    <h3>Locations Coming Soon</h3>
+                    <p>
+                        We are updating our property listings.
+                        Please check back soon.
+                    </p>
+                    <a href="{% url 'contact' %}" class="btn">
+                        Contact Our Team
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<section class="locations-cta">
+    <div class="container">
+        <div>
+            <span>HAVE A LOCATION IN MIND?</span>
+            <h2>Let Us Help You Find Land.</h2>
+            <p>
+                Tell us where you want to invest, and
+                contact our team about available opportunities.
+            </p>
+        </div>
+
+        <a href="{% url 'contact' %}">
+            Contact Us <span>&#8594;</span>
+        </a>
+    </div>
+</section>
+
+{% endblock %}

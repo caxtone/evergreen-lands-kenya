@@ -1,0 +1,167 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Available Properties | Prime Lands Kenya{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Explore Available Properties</h1>
+    <p>Discover land opportunities across different locations in Kenya.</p>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <form method="GET" action="{% url 'listings' %}" class="listing-search">
+
+            <!-- County search with suggestions -->
+            <input
+                type="text"
+                name="county"
+                list="county-options"
+                placeholder="Enter county"
+                value="{{ selected_county }}"
+            >
+
+            <datalist id="county-options">
+                {% for county in counties %}
+                    <option value="{{ county }}">
+                {% endfor %}
+            </datalist>
+
+            <!-- Town search with suggestions -->
+            <input
+                type="text"
+                name="town"
+                list="town-options"
+                placeholder="Enter town"
+                value="{{ selected_town }}"
+            >
+
+            <datalist id="town-options">
+                {% for town in towns %}
+                    <option value="{{ town }}">
+                {% endfor %}
+            </datalist>
+
+            <!-- Land type -->
+            <select name="type">
+                <option value="">All Land Types</option>
+                <option value="residential" {% if selected_type == 'residential' %}selected{% endif %}>Residential</option>
+                <option value="commercial" {% if selected_type == 'commercial' %}selected{% endif %}>Commercial</option>
+                <option value="agricultural" {% if selected_type == 'agricultural' %}selected{% endif %}>Agricultural</option>
+                <option value="investment" {% if selected_type == 'investment' %}selected{% endif %}>Investment</option>
+            </select>
+
+            <!-- Minimum price -->
+            <input
+                type="number"
+                name="min_price"
+                placeholder="Minimum price (KSh)"
+                min="0"
+                value="{{ min_price }}"
+            >
+
+            <!-- Maximum price -->
+            <input
+                type="number"
+                name="max_price"
+                placeholder="Maximum price (KSh)"
+                min="0"
+                value="{{ max_price }}"
+            >
+
+            <button type="submit" class="btn">
+                Search Properties
+            </button>
+
+            <a href="{% url 'listings' %}" class="btn btn-outline">
+                Clear Filters
+            </a>
+
+        </form>
+
+        <div class="section-heading-row">
+            <div>
+                <h2 class="section-title">Available Land</h2>
+                <p class="section-description">
+                    Browse properties currently listed on our platform.
+                </p>
+            </div>
+        </div>
+
+        <div class="property-grid">
+
+            {% for property in properties %}
+
+                <div class="property-card">
+
+                    {% if property.image %}
+                        <img
+                            src="{{ property.image.url }}"
+                            alt="{{ property.title }}"
+                        >
+                    {% else %}
+                        <div class="property-placeholder">
+                            Property image coming soon
+                        </div>
+                    {% endif %}
+
+                    <div class="property-info">
+
+                        <span class="property-label">
+                            {{ property.get_land_type_display }}
+                        </span>
+
+                        <h3>{{ property.title }}</h3>
+
+                        <p>
+                            {{ property.location }},
+                            {{ property.town }},
+                            {{ property.county }}
+                        </p>
+
+                        <p>
+                            <strong>Plot Size:</strong>
+                            {{ property.plot_size }}
+                        </p>
+
+                        <h3 class="property-price">
+                            KSh {{ property.price|floatformat:0 }}
+                        </h3>
+
+                        <a
+                            href="{% url 'property_detail' property.pk %}"
+                            class="btn"
+                        >
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-properties">
+                    <h3>No properties found</h3>
+
+                    <p>
+                        We couldn't find properties matching your search.
+                        Try changing your filters or clearing them.
+                    </p>
+
+                    <a href="{% url 'listings' %}" class="btn">
+                        View All Properties
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
